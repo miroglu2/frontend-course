@@ -1,81 +1,199 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Резюме — Азамат Садыков</title>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Резюме — Азамат Садыков (Bootstrap)</title>
+    <!-- Подключаем Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 </head>
-<body>
+<body class="bg-light d-flex flex-column min-vh-100">
 
-    <header>
-        <nav>
-            <a href="index.html">&larr; Вернуться на главную</a>
-        </nav>
-        <h1>Азамат Садыков</h1>
-        <p>Frontend-разработчик / Преподаватель информатики</p>
-    </header>
-
-    <main>
-        <section class="resume-section profile-box">
-            <div>
-                <img src="https://placehold.co/250x250/0f294a/ffffff?text=Мое+фото" alt="Фото Азамата Садыкова">
+    <!-- 1. Навигационная панель (Navbar) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">Smart Castle Portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#resumeNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="resumeNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">&larr; На главную</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Навыки</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#experience">Опыт</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Связаться</a>
+                    </li>
+                </ul>
             </div>
-            <div>
-                <h2>О себе</h2>
-                <p>Преподаю информатику с 2006 года, имею опыт создания веб-сайтов. Сейчас систематизирую знания по современному фронтенду (ES6+, Tailwind CSS, React) для разработки коммерческих веб-приложений.</p>
+        </div>
+    </nav>
+
+    <!-- 2. Основной контейнер -->
+    <main class="container my-4 flex-grow-1">
+        
+        <!-- Сетка: левая колонка (профиль) + правая колонка (описание, опыт, форма) -->
+        <div class="row g-4">
+            
+            <!-- Левая колонка: на телефоне 12 из 12, на ноутбуке (lg) 4 из 12 -->
+            <div class="col-12 col-lg-4">
+                <div class="card shadow-sm border-0 h-100">
+                    <img src="https://placehold.co/400x300/0d6efd/ffffff?text=Азамат+Садыков" class="card-img-top" alt="Фото специалиста">
+                    <div class="card-body text-center">
+                        <h1 class="h4 card-title fw-bold mb-1">Азамат Садыков</h1>
+                        <p class="text-muted mb-3">Frontend-разработчик / Преподаватель информатики</p>
+                        
+                        <!-- Бейджи статуса -->
+                        <div class="mb-3">
+                            <span class="badge bg-success">Открыт к проектам</span>
+                            <span class="badge bg-primary">Astana Hub Grant</span>
+                        </div>
+
+                        <hr>
+
+                        <!-- Список контактов (List Group) -->
+                        <ul class="list-group list-group-flush text-start small">
+                            <li class="list-group-item px-0">
+                                <strong>Телефон:</strong> <a href="tel:+77000000000" class="text-decoration-none">+7 (700) 000-00-00</a>
+                            </li>
+                            <li class="list-group-item px-0">
+                                <strong>Email:</strong> <a href="mailto:example@mail.kz" class="text-decoration-none">example@mail.kz</a>
+                            </li>
+                            <li class="list-group-item px-0">
+                                <strong>GitHub:</strong> <a href="https://github.com/miroglu2" target="_blank" class="text-decoration-none">github.com/miroglu2</a>
+                            </li>
+                        </ul>
+
+                        <a href="#contact" class="btn btn-primary w-100 mt-3">Написать сообщение</a>
+                    </div>
+                </div>
             </div>
-        </section>
 
-        <section class="resume-section">
-            <h2>Ключевые навыки</h2>
-            <ul>
-                <li>Семантическая верстка (HTML5, CSS3)</li>
-                <li>Адаптивный дизайн (Flexbox, CSS Grid, Tailwind CSS)</li>
-                <li>Основы программирования и алгоритмизации</li>
-                <li>JavaScript (ES6+), работа с DOM и REST API</li>
-                <li>Контроль версий (Git, GitHub)</li>
-            </ul>
-        </section>
+            <!-- Правая колонка: на телефоне 12 из 12, на ноутбуке (lg) 8 из 12 -->
+            <div class="col-12 col-lg-8">
+                
+                <!-- Карточка "О себе" -->
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-body p-4">
+                        <h2 class="h5 text-primary fw-bold mb-3">О себе</h2>
+                        <p class="lead fs-6 mb-0">
+                            Преподаю информатику с 2006 года, имею практический опыт веб-разработки. В 2026 году прохожу интенсивную программу Smart Castle по современному фронтенду (HTML5, CSS3, Bootstrap, JavaScript ES6+, React) для создания коммерческих веб-приложений.
+                        </p>
+                    </div>
+                </div>
 
-        <section class="resume-section">
-            <h2>Опыт работы и обучение</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Период</th>
-                        <th>Организация / Курс</th>
-                        <th>Роль / Направление</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>2026 — н.в.</td>
-                        <td>Smart Castle (Грант Astana Hub)</td>
-                        <td>Студент курса Front End разработка</td>
-                    </tr>
-                    <tr>
-                        <td>2006 — н.в.</td>
-                        <td>Образовательное учреждение</td>
-                        <td>Преподаватель информатики, веб-разработка</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
+                <!-- Блок "Ключевые навыки" (Сетка внутри сетки + Бейджи) -->
+                <div id="skills" class="card shadow-sm border-0 mb-4">
+                    <div class="card-body p-4">
+                        <h2 class="h5 text-primary fw-bold mb-3">Ключевые навыки</h2>
+                        
+                        <div class="row g-3 mb-3">
+                            <div class="col-12 col-md-4">
+                                <div class="p-3 bg-light rounded border h-100">
+                                    <h3 class="h6 fw-bold">Верстка и стили</h3>
+                                    <p class="small text-muted mb-0">Семантический HTML5, CSS Grid, Flexbox, адаптив под мобильные.</p>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <div class="p-3 bg-light rounded border h-100">
+                                    <h3 class="h6 fw-bold">Фреймворки</h3>
+                                    <p class="small text-muted mb-0">Bootstrap 5 (сетка, компоненты, утилиты), основы Tailwind CSS.</p>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <div class="p-3 bg-light rounded border h-100">
+                                    <h3 class="h6 fw-bold">Инструменты</h3>
+                                    <p class="small text-muted mb-0">Git, GitHub Pages, VS Code, DevTools (F12).</p>
+                                </div>
+                            </div>
+                        </div>
 
-        <section class="resume-section">
-            <h2>Контакты</h2>
-            <ul>
-                <li><strong>Телефон:</strong> <a href="tel:+77000000000">+7 (700) 000-00-00</a></li>
-                <li><strong>Email:</strong> <a href="mailto:example@mail.kz">example@mail.kz</a></li>
-                <li><strong>GitHub:</strong> <a href="https://github.com/miroglu2" target="_blank">github.com/miroglu2</a></li>
-            </ul>
-        </section>
+                        <!-- Набор бейджей -->
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge rounded-pill text-bg-dark">HTML5</span>
+                            <span class="badge rounded-pill text-bg-primary">CSS3</span>
+                            <span class="badge rounded-pill text-bg-info">Bootstrap 5</span>
+                            <span class="badge rounded-pill text-bg-warning">JavaScript ES6+</span>
+                            <span class="badge rounded-pill text-bg-secondary">Git & GitHub</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карточка "Опыт работы и обучение" (Адаптивная таблица) -->
+                <div id="experience" class="card shadow-sm border-0 mb-4">
+                    <div class="card-body p-4">
+                        <h2 class="h5 text-primary fw-bold mb-3">Опыт работы и обучение</h2>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-primary">
+                                    <tr>
+                                        <th>Период</th>
+                                        <th>Организация / Курс</th>
+                                        <th>Роль / Направление</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="text-nowrap"><span class="badge bg-primary">2026 — н.в.</span></td>
+                                        <td><strong>Smart Castle</strong> (Грант Astana Hub)</td>
+                                        <td>Студент курса Front-End разработка</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-nowrap"><span class="badge bg-secondary">2006 — н.в.</span></td>
+                                        <td><strong>Образовательное учреждение</strong></td>
+                                        <td>Преподаватель информатики, веб-разработка</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карточка "Форма обратной связи" -->
+                <div id="contact" class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <h2 class="h5 text-primary fw-bold mb-3">Написать сообщение</h2>
+                        <form action="#" method="post">
+                            <div class="row g-3">
+                                <div class="col-12 col-md-6">
+                                    <label for="user-name" class="form-label fw-semibold">Ваше имя</label>
+                                    <input type="text" class="form-control" id="user-name" placeholder="Введите имя" required>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="user-email" class="form-label fw-semibold">Ваш Email</label>
+                                    <input type="email" class="form-control" id="user-email" placeholder="name@example.com" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="user-message" class="form-label fw-semibold">Сообщение</label>
+                                    <textarea class="form-control" id="user-message" rows="3" placeholder="Текст вопроса или предложения..." required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary px-4">Отправить</button>
+                                    <button type="reset" class="btn btn-outline-secondary ms-2">Очистить</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
     </main>
 
-    <footer>
-        <p><a href="index.html">На главную страницу</a></p>
+    <!-- Подвал -->
+    <footer class="bg-dark text-white-50 text-center py-3 mt-auto">
+        <div class="container">
+            <small>&copy; 2026 Учебный проект Smart Castle • Сделано на Bootstrap 5</small>
+        </div>
     </footer>
 
+    <!-- Подключаем Bootstrap 5.3 JS Bundle (для работы бургер-меню) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 </body>
 </html>
